@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-221209-9362-MiXuYangEvenLengthMaximumStackSortingTime",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every even integer $n\\ge 4$, prove or disprove that\n$$\n\\max_{\\pi\\in S_n} m_t(\\pi)=2n-4.\n$$\nThis is the even-length branch of Conjecture 4.1.",
+          "title": "Maximum sorting time of the partially restricted stack at even lengths",
+          "value": "This conjecture would determine the exact worst-case number of applications of the partially restricted stack at every even length in its stated range. The paper supplies permutations attaining the proposed count and leaves the matching universal upper bound open."
+        },
+        "zh": {
+          "statement": "对每个偶整数 $n\\ge 4$，证明或否证下列等式。\n$$\n\\max_{\\pi\\in S_n} m_t(\\pi)=2n-4.\n$$\n这是原文猜想 4.1 的偶数分支。",
+          "title": "部分受限栈在偶数长度下的最大排序次数",
+          "value": "若猜想成立，就能确定指定范围内每个偶数长度的最坏排序次数。原文构造了达到猜测次数的排列，普遍上界在文中仍未解决。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jared Mi",
+          "Jeffrey Xu",
+          "Jason Yang"
+        ],
+        "locator": "Section 4, printed page 4, Conjecture 4.1, the sentence concerning even lengths. The map is defined on printed pages 1 and 2.",
+        "path": "README.md",
+        "prior_credit": "Jared Mi, Jeffrey Xu, and Jason Yang proposed the even-length equality in Conjecture 4.1. Their Theorem 4.2 establishes eventual sorting and their Lemma 4.7 supplies permutations that attain the proposed value.",
+        "revision": "0f963bda46aafd36596ff32679766b6751e8814e",
+        "sha256": "8bdc60bb7d4721f5ef63d0dc948225534262497ce5d66e4ef2b0aade70e0e89c"
+      },
+      "state": "preparing",
+      "target_digest": "14b25482cc76493f7ea16547b8d227b869d76f02399cef9cd027b65bdf19ffae"
+    }
+  }
 }
