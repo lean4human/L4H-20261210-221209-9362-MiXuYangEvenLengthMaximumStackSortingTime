@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Length three belongs to the odd domain. Length four is quantified with the proposed time equal to four.",
+      "clause": "even-length-domain",
+      "conclusion": "The conjunction containing the two maximum obligations is asserted at each even length of at least four.",
+      "definitions": "Natural remainder zero modulo two is equivalent to the parity condition on the positive integer length.",
+      "dependencies": "The parity and length tests use only the ordinary natural-number operations in the target.",
+      "hypotheses": "The paper sets a common bound of three. Evenness raises its first allowed length to four.",
+      "nonvacuity": "The admissible length domain is infinite, and length four already provides a nonempty instance.",
+      "quantifiers": "For every length n, the two implications in the target give one obligation for each admissible n.",
+      "scope_and_credit": "This range belongs to the even sentence of Conjecture 4.1 by Jared Mi, Jeffrey Xu, and Jason Yang.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length four, membership requires exactly the entries one through four, and the hit word lists them in ascending order.",
+      "clause": "permutation-domain-and-identity",
+      "conclusion": "Membership and the successful output are the mathematical permutation domain and identity described on printed page two.",
+      "definitions": "The list range begins at one and contains n consecutive entries. List permutation preserves precisely that multiset, and equality to the range is equality to the increasing word.",
+      "dependencies": "List range, list permutation, and list equality carry the indexing, membership, and identity notions.",
+      "hypotheses": "The input domain has distinct entries drawn from the integers one through n, each occurring once, for each allowed even n.",
+      "nonvacuity": "The increasing word is itself a permitted permutation at every length, and its time is zero.",
+      "quantifiers": "The bound ranges over every list permuting the increasing word at the current length, and the attainment witness has the same domain.",
+      "scope_and_credit": "Section 2 of the authors’ paper supplies the permutation notation and the increasing identity used in Section 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The adjacent pair list is empty for zero or one entry, so either comparison test accepts. Every pair of distinct entries is accepted in one orientation.",
+      "clause": "stack-pattern-restriction",
+      "conclusion": "The disjunction of strict adjacent monotonicity tests accepts exactly the stacks containing at most one of the two pattern types.",
+      "definitions": "On distinct entries, excluding decreasing pairs makes all adjacent comparisons increasing, hence all ordered pairs increase by transitivity. The reversed comparison handles the increasing-pattern exclusion.",
+      "dependencies": "The comparison relies on the distinctness of entries and transitivity of strict natural-number order.",
+      "hypotheses": "The permutation domain and the push and pop operations preserve distinctness among stack entries, including the proposed new entry.",
+      "nonvacuity": "An empty stack accepts the next entry, and both kinds of monotone stack occur among legal states.",
+      "quantifiers": "The test is applied to each proposed stack contents at every legal input step and every retry.",
+      "scope_and_credit": "Printed pages one and two define allowance by distinct pattern types and define containment by an ordered subsequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty-stack recursion returns a singleton and no output. The pass with no remaining input flushes the remaining stack in top-first order.",
+      "clause": "stack-pass-and-order",
+      "conclusion": "Each input entry moves to the stack exactly once and to the output exactly once, in the order prescribed by the paper’s algorithm.",
+      "definitions": "List heads are stack tops. A failed push emits the top and recurses with the same entry and remaining stack. The left fold appends those emitted entries and the pass ends by appending the remaining top-first stack.",
+      "dependencies": "The pass uses the monotonicity test and list operations alone, so each next iterate remains a permutation of the same entries.",
+      "hypotheses": "Both the output and stack begin empty. An admissible proposed stack accepts the next entry, and an empty stack always accepts it.",
+      "nonvacuity": "A rejected push removes one stack element per retry until a legal push, and each pass consumes the finite list.",
+      "quantifiers": "For each input entry read from left to right, the stack recursion handles each top popped before that entry can be pushed.",
+      "scope_and_credit": "The paper gives the push and pop rule and final drain on printed pages one and two and names this single-stack instance on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The input already equal to the identity hits at zero. A later hit does not invalidate its earlier time.",
+      "clause": "first-hit-time",
+      "conclusion": "The least natural hit time is characterized by a hit at that index and absence of hits at all smaller indices.",
+      "definitions": "Natural recursion starts with the original input and applies one complete stack pass per successor. A hit is equality of the current list to the increasing word.",
+      "dependencies": "The definition depends on the single stack pass and the increasing target. Theorem 4.2 provides existence in the paper.",
+      "hypotheses": "Iteration zero is allowed as in the paper. Theorem 4.2 ensures that the first hit exists for each permutation in the paper’s domain.",
+      "nonvacuity": "Sorted input hits immediately, and Theorem 4.2 supplies a nonempty set of time indices for every input permutation.",
+      "quantifiers": "The hit predicate is indexed by any natural iteration count and is evaluated separately for each input permutation.",
+      "scope_and_credit": "Printed page four defines the nonnegative first-hit count immediately before the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest allowed length is four, so the bound is four and natural subtraction has its usual nonnegative value throughout the domain.",
+      "clause": "universal-upper-bound",
+      "conclusion": "Every first-hit count is at most twice the length minus four. This is the universal upper-bound part of the maximum equality.",
+      "definitions": "A hit at or before the bound is equivalent to the least hit being at or before it because the hit indices are natural numbers.",
+      "dependencies": "The inequality uses the same natural hit relation and length bound as the witness obligation in the target.",
+      "hypotheses": "The permutation membership guard is exactly the paper’s domain. The minimum exists by the paper’s eventual sorting theorem.",
+      "nonvacuity": "There are finitely many permutations at each length, each with a defined time, and the universal bound constrains each of those times.",
+      "quantifiers": "For each allowed length and each permutation, a natural number at or below the proposed bound must be a hit.",
+      "scope_and_credit": "The even branch of Conjecture 4.1 supplies this bound as part of its equality. The authors establish the complementary attainment in Lemma 4.7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lemma 4.7 names the word with entries four, two, three, one as a length-four example with first hit at four.",
+      "clause": "attaining-first-hit",
+      "conclusion": "A first hit at twice the length minus four attains the proposed bound. Together with the universal bound, it makes that value the maximum.",
+      "definitions": "The exact-time condition uses equality to the increasing list at the proposed index and absence of equality at every earlier index.",
+      "dependencies": "Lemma 4.7 supplies the source attainment for the single-stack map, and the target includes the full witness condition explicitly.",
+      "hypotheses": "The witness satisfies the same list permutation guard as the universally quantified inputs, at the same even length.",
+      "nonvacuity": "At every admissible length the middle block may be chosen increasing in the family of Lemma 4.7, so the attainment obligation has a source witness.",
+      "quantifiers": "For each allowed length, an existential permutation must hit at the stated time and must miss for every smaller natural count.",
+      "scope_and_credit": "Printed page five presents Lemma 4.7 as a partial resolution of the even branch, with the first-hit value used in the frozen target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "39e9bafe97200c833dfdc56968ab0db17990ea803dcb3be331c8a6128ad2f516",
+  "repository": "lean4human/L4H-20261210-221209-9362-MiXuYangEvenLengthMaximumStackSortingTime",
+  "reviewer_operation": "site-review-dwkhlRreykfe_NZ1MkXwnCxS3C9A4k4fsmgVxsULso0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript reproduces the even-length sentence of Conjecture 4.1 as a task to prove or disprove its maximum equality. The target preserves the full even length domain, the permutation set, the single stack algorithm, the increasing identity, and the first nonnegative hit convention. Its universal bounded-hit clause gives an upper bound on each first-hit time. Its existential clause supplies a permutation hitting exactly at that bound with every earlier hit excluded. These conditions are jointly equivalent to the proposed maximum equality. The original authors prove eventual sorting and give examples attaining the conjectured time at every admissible length. The odd-length branch and the separate questions about the composite stack map have their own source coordinates.",
+  "source_digest": "8bdc60bb7d4721f5ef63d0dc948225534262497ce5d66e4ef2b0aade70e0e89c",
+  "target_id": "proposition"
+}
