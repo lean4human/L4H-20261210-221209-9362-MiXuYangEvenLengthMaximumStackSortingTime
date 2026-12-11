@@ -24,6 +24,30 @@
           "value": "若猜想成立，就能确定指定范围内每个偶数长度的最坏排序次数。原文构造了达到猜测次数的排列，普遍上界在文中仍未解决。"
         }
       },
+      "review": {
+        "boundary_cases": "Four is the first admissible length and gives a proposed time of four. The base case of Lemma 4.7 specifies the word with entries four, two, three, one. The increasing input already hits at iteration zero.",
+        "correspondence": {
+          "conclusion": "At every allowed length, the target requires a hit by the proposed time for each permutation and a permutation whose first hit is at the proposed time. The two conditions express the conjectured maximum equality.",
+          "correspondence": "Permutations are represented by lists permuting the increasing word. The adjacent comparisons test strict monotonicity, equivalent on these distinct entries to avoiding one of the two pair patterns. List recursion and the left fold implement the stack actions, and natural recursion counts complete passes.",
+          "definitions": "Printed pages one and two define the top-first stack rule and the map allowing at most one of the increasing and decreasing pair patterns. Printed page four defines the time as the first nonnegative iterate that reaches the increasing permutation.",
+          "hypotheses": "Lean quantifies over natural lengths of at least four with remainder zero modulo two. A length satisfying the paper’s positive-integer lower bound of three and its evenness clause satisfies precisely these same restrictions.",
+          "reviewer": "site-review-dwkhlRreykfe_NZ1MkXwnCxS3C9A4k4fsmgVxsULso0",
+          "scope": "The scope is the authors’ explicitly stated even branch for the single map. The odd branch has a different length domain and conjectured value. The composition questions on printed page seven concern a separate map.",
+          "source_statement": "Printed page four, Conjecture 4.1, first states a common lower bound of three and then separately conjectures that for even lengths the maximum sorting time is twice the length minus four."
+        },
+        "dependencies": "The target explicitly defines its list and iteration operations under Mathlib. Theorem 4.2 justifies the paper’s minimum, and Lemma 4.7 supplies attainment in the source. The target itself requires both the upper bound and attainment.",
+        "domains": "The length and iteration count are natural numbers. Permuting the length-n word starting at one characterizes exactly the finite permutation domain of the paper, so all entries are distinct and none are omitted.",
+        "evidence": {
+          "audit_sha256": "83b5b022da657f3e374a8657aa0efdda3a13b45c69f0fc448126d8187ec9c181",
+          "owner_pull_request": 1,
+          "proposal_sha256": "39e9bafe97200c833dfdc56968ab0db17990ea803dcb3be331c8a6128ad2f516"
+        },
+        "nonvacuity": "The increasing word belongs to the permutation domain at each admissible length. Theorem 4.2 gives a hit for each permutation, and Lemma 4.7 supplies an attaining word at every allowed length by taking the middle block increasing.",
+        "preparer": "site-publication-0f963bda46aafd36596ff32679766b6751e8814e",
+        "reviewer": "site-review-dwkhlRreykfe_NZ1MkXwnCxS3C9A4k4fsmgVxsULso0",
+        "source_sha256": "8bdc60bb7d4721f5ef63d0dc948225534262497ce5d66e4ef2b0aade70e0e89c",
+        "target_digest": "14b25482cc76493f7ea16547b8d227b869d76f02399cef9cd027b65bdf19ffae"
+      },
       "source": {
         "authors": [
           "Jared Mi",
@@ -36,7 +60,7 @@
         "revision": "0f963bda46aafd36596ff32679766b6751e8814e",
         "sha256": "8bdc60bb7d4721f5ef63d0dc948225534262497ce5d66e4ef2b0aade70e0e89c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "14b25482cc76493f7ea16547b8d227b869d76f02399cef9cd027b65bdf19ffae"
     }
   }

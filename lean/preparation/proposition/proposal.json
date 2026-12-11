@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every even integer $n\\ge 4$, prove or disprove that",
+      "id": "even-length-domain",
+      "lean_fragment": "  ∀ n : Nat, 4 ≤ n → n % 2 = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $S_n$ for the permutations of $\\{1,\\ldots,n\\}$ and $\\mathrm{id}_n=12\\cdots n$ for the increasing permutation.",
+      "id": "permutation-domain-and-identity",
+      "lean_fragment": "    let identity := List.range' 1 n\n    let hits : List Nat → Nat → Prop := fun pi j =>\n      Nat.rec (motive := fun _ => List Nat) pi (fun _ current => t current) j =\n        identity\n    (∀ pi : List Nat, pi.Perm identity →\n      ∃ j : Nat, j ≤ 2 * n - 4 ∧ hits pi j) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Push the next input entry if the resulting stack contains at most one of the two patterns $12$ and $21$. Here a pattern occurs when some pair of entries in stack order has that relative order. Thus a permitted stack is strictly increasing or strictly decreasing, with an empty or singleton stack permitted.",
+      "id": "stack-pattern-restriction",
+      "lean_fragment": "  let monotoneStack : List Nat → Bool := fun stack =>\n    let adjacent := stack.zip (stack.drop 1)\n    adjacent.all (fun pair => decide (pair.1 < pair.2)) ||\n      adjacent.all (fun pair => decide (pair.2 < pair.1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The map $t=s_{(\\{12,21\\},1)}$ uses a single stack. Read the input from left to right and the stack from top to bottom. Push the next input entry if the resulting stack contains at most one of the two patterns $12$ and $21$. Here a pattern occurs when some pair of entries in stack order has that relative order. Thus a permitted stack is strictly increasing or strictly decreasing, with an empty or singleton stack permitted. If a push is forbidden, pop the top entry to the output and retry the same input entry. When the input is exhausted, pop all remaining entries to the output. One run of this procedure is one application of $t$.",
+      "id": "stack-pass-and-order",
+      "lean_fragment": "  let push : Nat → List Nat → List Nat × List Nat := fun x stack =>\n    List.rec (motive := fun _ => List Nat × List Nat)\n      ([], [x])\n      (fun top rest afterPop =>\n        let proposed := x :: top :: rest\n        if monotoneStack proposed then ([], proposed)\n        else (top :: afterPop.1, afterPop.2))\n      stack\n  let t : List Nat → List Nat := fun input =>\n    let result := input.foldl\n      (fun state x =>\n        let next := push x state.2\n        (state.1 ++ next.1, next.2))\n      (([], []) : List Nat × List Nat)\n    result.1 ++ result.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $t^j$ for $j$ applications of $t$, with $t^0$ the identity map. Set\n$$\nm_t(\\pi)=\\min\\{j\\in\\mathbb{Z}_{\\ge0}:t^j(\\pi)=\\mathrm{id}_n\\}.\n$$\nTheorem 4.2 of the paper ensures that this minimum exists.",
+      "id": "first-hit-time",
+      "lean_fragment": "    let hits : List Nat → Nat → Prop := fun pi j =>\n      Nat.rec (motive := fun _ => List Nat) pi (fun _ current => t current) j =\n        identity",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\max_{\\pi\\in S_n} m_t(\\pi)=2n-4.\n$$",
+      "id": "universal-upper-bound",
+      "lean_fragment": "    (∀ pi : List Nat, pi.Perm identity →\n      ∃ j : Nat, j ≤ 2 * n - 4 ∧ hits pi j) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\max_{\\pi\\in S_n} m_t(\\pi)=2n-4.\n$$",
+      "id": "attaining-first-hit",
+      "lean_fragment": "    (∃ pi : List Nat, pi.Perm identity ∧ hits pi (2 * n - 4) ∧\n      (∀ j : Nat, j < 2 * n - 4 → ¬ hits pi j))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0f963bda46aafd36596ff32679766b6751e8814e",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition specifies one stack pass, defines its iterates beginning with the input, and expresses the conjectured worst-case time as both a bound for every permutation and the exact first-hit time of an attaining permutation.",
+      "credit": "Jared Mi, Jeffrey Xu, and Jason Yang proposed the even-length equality in Conjecture 4.1. Their Theorem 4.2 establishes eventual sorting, and their Lemma 4.7 gives permutations that attain twice the length minus four. The matching upper bound remains open in their paper.",
+      "motivation": "The paper proves that the partially restricted stack eventually sorts every permutation. The authors then ask for the largest number of applications needed to reach the increasing permutation for the first time at each even length of at least four.",
+      "statement": "For every even integer $n\\ge 4$, prove or disprove that\n$$\n\\max_{\\pi\\in S_n} m_t(\\pi)=2n-4.\n$$\nThis is the even-length branch of Conjecture 4.1.",
+      "title": "Maximum sorting time of the partially restricted stack at even lengths"
+    },
+    "zh": {
+      "contribution": "Lean 命题定义单次栈操作，以输入本身为第零次迭代，并把猜测的最坏排序时间写成两项义务，即界值适用于每个排列，且存在一个排列恰在界值处首次排好。",
+      "credit": "Jared Mi、Jeffrey Xu 和 Jason Yang 在猜想 4.1 中提出偶数长度的等式。原文定理 4.2 证明最终可排序，引理 4.7 给出需要长度两倍减四次的排列，普遍上界在论文中尚待证明或否证。",
+      "motivation": "原文证明部分受限栈经反复应用最终可以排好任何排列。作者随后询问，对每个不小于四的偶数长度，首次到达递增排列所需的应用次数最多是多少。",
+      "statement": "对每个偶整数 $n\\ge 4$，证明或否证下列等式。\n$$\n\\max_{\\pi\\in S_n} m_t(\\pi)=2n-4.\n$$\n这是原文猜想 4.1 的偶数分支。",
+      "title": "部分受限栈在偶数长度下的最大排序次数"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-221209-9362-MiXuYangEvenLengthMaximumStackSortingTime",
+  "review_scope": {
+    "boundary_cases": "Four is the first admissible length and gives a proposed time of four. The base case of Lemma 4.7 specifies the word with entries four, two, three, one. The increasing input already hits at iteration zero.",
+    "correspondence": {
+      "conclusion": "At every allowed length, the target requires a hit by the proposed time for each permutation and a permutation whose first hit is at the proposed time. The two conditions express the conjectured maximum equality.",
+      "correspondence": "Permutations are represented by lists permuting the increasing word. The adjacent comparisons test strict monotonicity, equivalent on these distinct entries to avoiding one of the two pair patterns. List recursion and the left fold implement the stack actions, and natural recursion counts complete passes.",
+      "definitions": "Printed pages one and two define the top-first stack rule and the map allowing at most one of the increasing and decreasing pair patterns. Printed page four defines the time as the first nonnegative iterate that reaches the increasing permutation.",
+      "hypotheses": "Lean quantifies over natural lengths of at least four with remainder zero modulo two. A length satisfying the paper’s positive-integer lower bound of three and its evenness clause satisfies precisely these same restrictions.",
+      "reviewer": "site-review-dwkhlRreykfe_NZ1MkXwnCxS3C9A4k4fsmgVxsULso0",
+      "scope": "The scope is the authors’ explicitly stated even branch for the single map. The odd branch has a different length domain and conjectured value. The composition questions on printed page seven concern a separate map.",
+      "source_statement": "Printed page four, Conjecture 4.1, first states a common lower bound of three and then separately conjectures that for even lengths the maximum sorting time is twice the length minus four."
+    },
+    "dependencies": "The target explicitly defines its list and iteration operations under Mathlib. Theorem 4.2 justifies the paper’s minimum, and Lemma 4.7 supplies attainment in the source. The target itself requires both the upper bound and attainment.",
+    "domains": "The length and iteration count are natural numbers. Permuting the length-n word starting at one characterizes exactly the finite permutation domain of the paper, so all entries are distinct and none are omitted.",
+    "nonvacuity": "The increasing word belongs to the permutation domain at each admissible length. Theorem 4.2 gives a hit for each permutation, and Lemma 4.7 supplies an attaining word at every allowed length by taking the middle block increasing.",
+    "preparer": "site-publication-0f963bda46aafd36596ff32679766b6751e8814e",
+    "reviewer": "site-review-dwkhlRreykfe_NZ1MkXwnCxS3C9A4k4fsmgVxsULso0",
+    "source_sha256": "8bdc60bb7d4721f5ef63d0dc948225534262497ce5d66e4ef2b0aade70e0e89c",
+    "target_digest": "14b25482cc76493f7ea16547b8d227b869d76f02399cef9cd027b65bdf19ffae"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jared Mi",
+      "Jeffrey Xu",
+      "Jason Yang"
+    ],
+    "locator": "Section 4, printed page 4, Conjecture 4.1, the sentence concerning even lengths. The map is defined on printed pages 1 and 2.",
+    "path": "README.md",
+    "prior_credit": "Jared Mi, Jeffrey Xu, and Jason Yang proposed the even-length equality in Conjecture 4.1. Their Theorem 4.2 establishes eventual sorting and their Lemma 4.7 supplies permutations that attain the proposed value.",
+    "revision": "0f963bda46aafd36596ff32679766b6751e8814e",
+    "sha256": "8bdc60bb7d4721f5ef63d0dc948225534262497ce5d66e4ef2b0aade70e0e89c"
+  },
+  "source_digest": "8bdc60bb7d4721f5ef63d0dc948225534262497ce5d66e4ef2b0aade70e0e89c",
+  "sources": {
+    "README.md": {
+      "sha256": "8bdc60bb7d4721f5ef63d0dc948225534262497ce5d66e4ef2b0aade70e0e89c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let monotoneStack : List Nat → Bool := fun stack =>\n    let adjacent := stack.zip (stack.drop 1)\n    adjacent.all (fun pair => decide (pair.1 < pair.2)) ||\n      adjacent.all (fun pair => decide (pair.2 < pair.1))\n  let push : Nat → List Nat → List Nat × List Nat := fun x stack =>\n    List.rec (motive := fun _ => List Nat × List Nat)\n      ([], [x])\n      (fun top rest afterPop =>\n        let proposed := x :: top :: rest\n        if monotoneStack proposed then ([], proposed)\n        else (top :: afterPop.1, afterPop.2))\n      stack\n  let t : List Nat → List Nat := fun input =>\n    let result := input.foldl\n      (fun state x =>\n        let next := push x state.2\n        (state.1 ++ next.1, next.2))\n      (([], []) : List Nat × List Nat)\n    result.1 ++ result.2\n  ∀ n : Nat, 4 ≤ n → n % 2 = 0 →\n    let identity := List.range' 1 n\n    let hits : List Nat → Nat → Prop := fun pi j =>\n      Nat.rec (motive := fun _ => List Nat) pi (fun _ current => t current) j =\n        identity\n    (∀ pi : List Nat, pi.Perm identity →\n      ∃ j : Nat, j ≤ 2 * n - 4 ∧ hits pi j) ∧\n    (∃ pi : List Nat, pi.Perm identity ∧ hits pi (2 * n - 4) ∧\n      (∀ j : Nat, j < 2 * n - 4 → ¬ hits pi j))\n",
+    "state": "preparing",
+    "target_digest": "14b25482cc76493f7ea16547b8d227b869d76f02399cef9cd027b65bdf19ffae"
+  },
+  "target_id": "proposition"
+}
